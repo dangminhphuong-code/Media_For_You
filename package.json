@@ -1,0 +1,22 @@
+{
+  "name": "media-for-you-ia01",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "services/user-service",
+    "services/song-service",
+    "services/playlist-service",
+    "services/graphql-server"
+  ],
+  "scripts": {
+    "migrate": "npm --workspace services/user-service run migrate && npm --workspace services/song-service run migrate && npm --workspace services/playlist-service run migrate",
+    "rollback": "npm --workspace services/playlist-service run rollback && npm --workspace services/song-service run rollback && npm --workspace services/user-service run rollback",
+    "seed": "npm --workspace services/user-service run seed && npm --workspace services/song-service run seed && npm --workspace services/playlist-service run seed",
+    "dev": "concurrently -n user,song,playlist,graphql -c green,cyan,magenta,yellow \"npm --workspace services/user-service run dev\" \"npm --workspace services/song-service run dev\" \"npm --workspace services/playlist-service run dev\" \"npm --workspace services/graphql-server run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.10"
+  }
+}

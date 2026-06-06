@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package song;
+
+service SongService {
+  rpc GetSong(GetSongRequest) returns (SongResponse);
+  rpc ListSongs(ListSongsRequest) returns (ListSongsResponse);
+  rpc BatchGetSongs(BatchGetSongsRequest) returns (BatchGetSongsResponse);
+}
+
+message Song {
+  string id = 1;
+  string title = 2;
+  string artist = 3;
+  int32 duration_seconds = 4;
+  string genre = 5;
+  string audio_url = 6;
+  string created_at = 7;
+}
+
+message PageInfo {
+  int32 page = 1;
+  int32 limit = 2;
+  int32 total = 3;
+  int32 total_pages = 4;
+}
+
+message GetSongRequest {
+  string id = 1;
+}
+
+message SongResponse {
+  Song song = 1;
+}
+
+message ListSongsRequest {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+message ListSongsResponse {
+  repeated Song songs = 1;
+  PageInfo page_info = 2;
+}
+
+message BatchGetSongsRequest {
+  repeated string ids = 1;
+}
+
+message BatchGetSongsResponse {
+  repeated Song songs = 1;
+}
